@@ -19,7 +19,7 @@ Replaces vanilla fullscreen night vision with custom-made masked shader night vi
 
 # Installation
 ## Pre-Install Requirements
-[Nuclear Option](https://store.steampowered.com/app/2168680/Nuclear_Option/) `v0.34.2` <br>
+[Nuclear Option](https://store.steampowered.com/app/2168680/Nuclear_Option/) `v0.35.2` <br>
 [BepInEx](https://github.com/BepInEx/BepInEx/releases) `v5.4+` <br>
 [BepInEx Configuration Manager](https://github.com/BepInEx/BepInEx.ConfigurationManager/releases) `v19.0` (optional, but highly recommended if you want to configure the mod)
 

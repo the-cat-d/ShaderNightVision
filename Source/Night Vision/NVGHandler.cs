@@ -1,6 +1,7 @@
 using ShaderNightVision.MonoBehaviour;
 using JetBrains.Annotations;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace ShaderNightVision
@@ -10,7 +11,10 @@ namespace ShaderNightVision
     
     public static class NVGHandler
     {
+        public static bool nvEnabled = false;
+        
         private static NVTubeType  lastTubeType;
+        
         
         private static GameObject  nvgCanvas;
         public static GameObject  nvgGameObject;
@@ -73,6 +77,11 @@ namespace ShaderNightVision
         {
             
             Plugin.logger.LogInfo($"Initializing NVG Object... (Type: {PluginConfig.currentProfile.TubeType.Value}, Override: {tubeOverride}), Force: {force}");
+
+            if (!nvgCanvas)
+            {
+                InitializeCanvas();
+            }
             
             if (Camera.main is null) return;
             
@@ -125,10 +134,7 @@ namespace ShaderNightVision
                     customNVGImage.sprite = customNVGSprite;
                     nvgMaterial = customNVGImage.material;
                     RectTransform customRect = nvgGameObject.GetComponent<RectTransform>();
-                    // rect.anchorMin = Vector2.zero;
-                    // rect.anchorMax = Vector2.one;
-                    
-                    // rect.sizeDelta = Vector2.zero;
+
                     break;
                 default:
                     nvgGameObject = Object.Instantiate(AssetBundleUtil.GetAsset<GameObject>("NVG1"));
@@ -138,7 +144,7 @@ namespace ShaderNightVision
             nvgGameObject.transform.SetParent(nvgCanvas.transform,false);
             nvgGameObject.transform.localPosition = Vector3.zero;
             nvgGameObject.transform.SetAsFirstSibling();
-            nvgGameObject.SetActive(NightVision.i != null && NightVision.i.nightVisSelected);
+            nvgGameObject.SetActive(NightVision.i != null && nvEnabled);
 
             
             
@@ -325,8 +331,13 @@ namespace ShaderNightVision
         {
             ProcessControls();
         }
-        
-       
+
+
+        public static void DestroyNVG(Scene _, LoadSceneMode __)
+        {
+            nvEnabled = false;
+            Object.Destroy(nvgCanvas);
+        }
         
     }
     

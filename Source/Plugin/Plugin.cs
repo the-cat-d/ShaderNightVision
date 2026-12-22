@@ -1,6 +1,7 @@
 ﻿using BepInEx;
 using BepInEx.Logging;
 using HarmonyLib;
+using UnityEngine.SceneManagement;
 
 namespace ShaderNightVision;
 
@@ -21,6 +22,8 @@ public class Plugin : BaseUnityPlugin
         harmony.PatchAll();
         
         AssetBundleUtil.LoadAssetBundle("shadernv");
+
+        SceneManager.sceneLoaded += NVGHandler.DestroyNVG;
         
         PluginConfig.BindAll(Config);
         
@@ -32,5 +35,6 @@ public class Plugin : BaseUnityPlugin
         
         
     }
+    
 
 }

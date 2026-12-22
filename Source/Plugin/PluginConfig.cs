@@ -52,7 +52,6 @@ namespace ShaderNightVision
             
             fullscreenOnCamSwitch = config.Bind("Night Vision - Misc", "Fullscreen NVG When Outside of Cockpit", true,"Switches to the fullscreen tube type when you aren't inside the cockpit (e.g in map freecam or 3rd person).");
             
-
             if (aircraftProfiles.Value)
             {
                 ShowAircraftProfile();
@@ -72,16 +71,8 @@ namespace ShaderNightVision
 
         private static void ShowAircraftProfile()
         {
-            string t;
-                    
-            if (CombatHUD.i == null)
-            {
-                t = "T/A-30 Compass";
-            }
-            else
-            {
-                t = CombatHUD.i.aircraft.definition.unitName;
-            }
+
+            string t = !CombatHUD.i ? "T/A-30 Compass" : CombatHUD.i.aircraft.definition.unitName;
                     
             BindAircraftProfile(t);
         }
@@ -134,17 +125,13 @@ namespace ShaderNightVision
         {
             if (rebuildListMethod == null)
             {
-                if (!Chainloader.PluginInfos.TryGetValue("com.bepis.bepinex.configurationmanager", out var pluginInfo))
-                {
-                    return;
-                }
+                if (!Chainloader.PluginInfos.TryGetValue("com.bepis.bepinex.configurationmanager", out BepInEx.PluginInfo pluginInfo))  return;
 
                 configManager = pluginInfo.Instance;
             
                 if (configManager == null) return;
             
                 rebuildListMethod = configManager.GetType().GetMethod("BuildSettingList",BindingFlags.Public | BindingFlags.Instance);
-            
                 
             }
             

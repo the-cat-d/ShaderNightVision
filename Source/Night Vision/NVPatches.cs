@@ -9,44 +9,70 @@ namespace ShaderNightVision
         private static class NVGPatches
         {
             [HarmonyPatch(typeof(NightVision), "NightVis_OnSwitchCam")]
-            class NVGInitPatch
+            class NVGCamSwitchPatch
             {
                 [HarmonyPostfix]
-                static void NVGCamSwitch(NightVision __instance)
+                static void NVGCamSwitch()
                 {
-                    Plugin.logger.LogWarning(NVGHandler.nvgGameObject);
+            
                     if (!NVGHandler.nvgGameObject)
                     {
                         NVGHandler.InitializeNVGObject(force: true);
                         return;
                     };
-                    NVGHandler.nvgGameObject.SetActive(NightVision.i.nightVisSelected);
+                    if (PlayerSettings.cameraAutoNVG && (NetworkSceneSingleton<LevelInfo>.i.timeOfDay < 5.6f || NetworkSceneSingleton<LevelInfo>.i.timeOfDay > 18.4f))
+                    {
+                        NVGHandler.nvEnabled = true;
+                    }
+                    
+                    NVGHandler.nvgGameObject.SetActive(NVGHandler.nvEnabled);
+                }
+            }
+            
+            
+            
+            [HarmonyPatch(typeof(NightVision), "SetActive")]
+            class NVGSetActivePatch
+            {
+                [HarmonyPrefix]
+                public static bool NVGSetActive(bool active)
+                {
+                    if (!NVGHandler.nvgGameObject)
+                    {
+                        NVGHandler.InitializeNVGObject(force: true);
+                        return false;
+                    }
+                    NVGHandler.nvEnabled = active;
+                    Plugin.logger.LogDebug($"setting nv to {active}");
+                    NVGHandler.nvgGameObject.SetActive(active);
+                    return false;
                 }
             }
             
             [HarmonyPatch(typeof(NightVision), "Toggle")]
             class NVGTogglePatch
             {
-                [HarmonyPostfix]
-                public static void NVGToggle(NightVision __instance)
+                [HarmonyPrefix]
+                public static bool NVGToggle()
                 {
                     if (!NVGHandler.nvgGameObject)
                     {
-                        NVGHandler.InitializeNVGObject(force: true);
-                        return;
+                        return false;
                     }
-                    Plugin.logger.LogDebug($"setting nv to {NightVision.i.nightVisSelected}");
-                    NVGHandler.nvgGameObject.SetActive(NightVision.i.nightVisSelected);
+    
+                    NightVision.i.SetActive(!NVGHandler.nvEnabled);
+                    
+                    return false;
                 }
             }
-            
+
             [HarmonyPatch(typeof(NightVision), "Update")]
             class NVGUpdatePatch
             {
                 [HarmonyPrefix]
                 public static bool NVGUpdate(NightVision __instance)
                 {
-                    if (GameManager.playerInput.GetButtonDown("Night Vis"))
+                    if (GameManager.playerInput.GetButtonDown("Night Vis") && !__instance.BlockToggle())
                     {
                         NightVision.Toggle();
                     }
@@ -86,6 +112,7 @@ namespace ShaderNightVision
                 
                 
                 PluginConfig.BindAircraftProfile(__instance.definition.unitName);
+                NVGHandler.InitializeNVGObject(force: true);
             }
         }
         

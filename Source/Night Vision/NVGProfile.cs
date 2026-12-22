@@ -58,7 +58,7 @@ namespace ShaderNightVision
             
             // General
 
-            TubeType = Bind($"Night Vision{this.ProfileName} - Shader - General", "Tube Type", NVTubeType.Double,"The shape of the NVG mask",1);
+            TubeType = Bind($"Night Vision{this.ProfileName} - Shader - General", "Tube Type", NVTubeType.Mono,"The shape of the NVG mask. For custom NVG tube, put a PNG image file in the same directory of the mod's DLL and name the file \"CustomNVG\"",1);
             TubeType.SettingChanged += (_, _) =>
             {
 
@@ -71,7 +71,7 @@ namespace ShaderNightVision
 
             };
 
-            NvColor = Bind($"Night Vision{this.ProfileName} - Shader - General", "Night Vision Color", new Color(0,1,0),"The color of the NVGs");
+            NvColor = Bind($"Night Vision{this.ProfileName} - Shader - General", "Night Vision Color", new Color(0.71f ,1 ,0.74f, 1),"The color of the NVGs");
             NvColor.SettingChanged += (_, _) =>
             {
                 if (NVGHandler.nvgGameObject is null && NVGHandler.nvgMaterial is null) return;
@@ -94,8 +94,7 @@ namespace ShaderNightVision
                 if (NVGHandler.nvgGameObject is null) return;
 
                 NVGHandler.UpdateScale();
-
-
+                
             };
             NvPosition =Bind($"Night Vision{this.ProfileName} - Shader - General", "Goggle Position", new Vector2(0,0),"Offset of the mask");
             NvPosition.SettingChanged += (_, _) =>
