@@ -73,6 +73,9 @@
       <Reference Include="Unity.RenderPipelines.Universal.Config.Runtime">
         <HintPath>Assemblies\Unity.RenderPipelines.Universal.Config.Runtime.dll</HintPath>
       </Reference>
+      <Reference Include="Unity.RenderPipelines.Universal.Runtime">
+        <HintPath>Assemblies\Unity.RenderPipelines.Universal.Runtime.dll</HintPath>
+      </Reference>
       <Reference Include="Unity.RenderPipelines.Universal.Shaders">
         <HintPath>Assemblies\Unity.RenderPipelines.Universal.Shaders.dll</HintPath>
       </Reference>
