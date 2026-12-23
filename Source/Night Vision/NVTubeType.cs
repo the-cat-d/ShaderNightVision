@@ -31,7 +31,7 @@ namespace ShaderNightVision
         [CanBeNull]
         public static Sprite GetCustomTubeSprite()
         {
-            string filePath = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location),"CustomNVG.png");
+            string filePath = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location),$"{PluginConfig.currentProfile.CustomTubeFileName.Value}.png");
 
             if (!File.Exists(filePath))
             {

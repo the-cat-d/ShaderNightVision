@@ -40,7 +40,7 @@ namespace ShaderNightVision
 
 
         public readonly ConfigEntry<NVTubeType> TubeType;
-        
+        public readonly ConfigEntry<string> CustomTubeFileName;
       
         
         public NVGProfile(ConfigFile newConfig, string profileName = "")
@@ -58,7 +58,7 @@ namespace ShaderNightVision
             
             // General
 
-            TubeType = Bind($"Night Vision{this.ProfileName} - Shader - General", "Tube Type", NVTubeType.Mono,"The shape of the NVG mask. For custom NVG tube, put a PNG image file in the same directory of the mod's DLL and name the file \"CustomNVG\"",1);
+            TubeType = Bind($"Night Vision{ProfileName} - Shader - General", "Tube Type", NVTubeType.Mono,"The shape of the NVG mask. For custom NVG tube, put a PNG image file in the same directory of the mod's DLL and name the file to what you put in the custom NVG file name config, by default its \"CustomNVG\"",1);
             TubeType.SettingChanged += (_, _) =>
             {
 
@@ -70,8 +70,11 @@ namespace ShaderNightVision
                 NVGHandler.InitializeNVGObject();
 
             };
+            
+            CustomTubeFileName = Bind($"Night Vision{ProfileName} - Shader - General", "Custom Tube File name", "CustomNVG","The filename that the mod will look for when trying to fetch the custom NVG tube (File must be in the same directory as the mods DLL)",2);
+           
 
-            NvColor = Bind($"Night Vision{this.ProfileName} - Shader - General", "Night Vision Color", new Color(0.71f ,1 ,0.74f, 1),"The color of the NVGs");
+            NvColor = Bind($"Night Vision{ProfileName} - Shader - General", "Night Vision Color", new Color(0.71f ,1 ,0.74f, 1),"The color of the NVGs");
             NvColor.SettingChanged += (_, _) =>
             {
                 if (NVGHandler.nvgGameObject is null && NVGHandler.nvgMaterial is null) return;
@@ -80,15 +83,15 @@ namespace ShaderNightVision
 
             };
 
-            NvGainMax = Bind($"Night Vision{this.ProfileName} - Shader - General", "Gain Max", 40f,"The maximum brightness the NVGs can output");
-            NvGainMin = Bind($"Night Vision{this.ProfileName} - Shader - General", "Gain Min", 10f,"The minimum brightness the NVGs can output");
-            NvGainPhases = Bind($"Night Vision{this.ProfileName} - Shader - General", "Gain Phases", 4,"The number of steps to take to get to the maximum gain");
+            NvGainMax = Bind($"Night Vision{ProfileName} - Shader - General", "Gain Max", 40f,"The maximum brightness the NVGs can output");
+            NvGainMin = Bind($"Night Vision{ProfileName} - Shader - General", "Gain Min", 10f,"The minimum brightness the NVGs can output");
+            NvGainPhases = Bind($"Night Vision{ProfileName} - Shader - General", "Gain Phases", 4,"The number of steps to take to get to the maximum gain");
             NvGainPhases.SettingChanged += (_, _) =>
             {
                 NVGHandler.currentPhase = 0;
             };
             
-            NvScale = Bind($"Night Vision{this.ProfileName} - Shader - General", "Goggle Scale", 1.5f,"Size of the mask");
+            NvScale = Bind($"Night Vision{ProfileName} - Shader - General", "Goggle Scale", 1.5f,"Size of the mask");
             NvScale.SettingChanged += (_, _) =>
             {
                 if (NVGHandler.nvgGameObject is null) return;
@@ -96,7 +99,7 @@ namespace ShaderNightVision
                 NVGHandler.UpdateScale();
                 
             };
-            NvPosition =Bind($"Night Vision{this.ProfileName} - Shader - General", "Goggle Position", new Vector2(0,0),"Offset of the mask");
+            NvPosition =Bind($"Night Vision{ProfileName} - Shader - General", "Goggle Position", new Vector2(0,0),"Offset of the mask");
             NvPosition.SettingChanged += (_, _) =>
             {
                 if (NVGHandler.nvgGameObject is null) return;
@@ -108,7 +111,7 @@ namespace ShaderNightVision
 
             // Noise
 
-            NoiseEnabled = Bind($"Night Vision{this.ProfileName} - Shader - Noise", "Noise Enabled", true,"Enables noise.");
+            NoiseEnabled = Bind($"Night Vision{ProfileName} - Shader - Noise", "Noise Enabled", true,"Enables noise.");
             NoiseEnabled.SettingChanged += (_, _) =>
             {
                 if (NVGHandler.nvgGameObject is null && NVGHandler.nvgMaterial is null) return;
@@ -117,8 +120,8 @@ namespace ShaderNightVision
 
             };
 
-            NoiseIntensityGainMultiplier = Bind($"Night Vision{this.ProfileName} - Shader - Noise", "Noise Intensity Gain Multiplier", 3f,"Multiplication factor that increases noise when the gain is increased");
-            NoiseIntensity = Bind($"Night Vision{this.ProfileName} - Shader - Noise", "Noise Intensity", 0.02f);
+            NoiseIntensityGainMultiplier = Bind($"Night Vision{ProfileName} - Shader - Noise", "Noise Intensity Gain Multiplier", 3f,"Multiplication factor that increases noise when the gain is increased");
+            NoiseIntensity = Bind($"Night Vision{ProfileName} - Shader - Noise", "Noise Intensity", 0.02f);
             NoiseIntensity.SettingChanged += (_, _) =>
             {
                 if (NVGHandler.nvgGameObject is null && NVGHandler.nvgMaterial is null) return;
@@ -127,7 +130,7 @@ namespace ShaderNightVision
 
             };
 
-            NoiseFPS = Bind($"Night Vision{this.ProfileName} - Shader - Noise", "Noise FPS", 24f,"How frequently the noise updates.");
+            NoiseFPS = Bind($"Night Vision{ProfileName} - Shader - Noise", "Noise FPS", 24f,"How frequently the noise updates.");
             NoiseFPS.SettingChanged += (_, _) =>
             {
                 if (NVGHandler.nvgGameObject is null && NVGHandler.nvgMaterial is null) return;
@@ -136,7 +139,7 @@ namespace ShaderNightVision
 
             };
 
-            NoiseScale = Bind($"Night Vision{this.ProfileName} - Shader - Noise", "Noise Resolution", 800f,"Resolution of the noise relative to the mask."); // "Scales the size of each noise pixel");
+            NoiseScale = Bind($"Night Vision{ProfileName} - Shader - Noise", "Noise Resolution", 800f,"Resolution of the noise relative to the mask."); // "Scales the size of each noise pixel");
             NoiseScale.SettingChanged += (_, _) =>
             {
                 if (NVGHandler.nvgGameObject is null && NVGHandler.nvgMaterial is null) return;
@@ -145,7 +148,7 @@ namespace ShaderNightVision
 
             };
 
-            NoiseBlending = Bind($"Night Vision{this.ProfileName} - Shader - Noise", "Noise Blending", NoiseBlendingMode.Subtractive,"How the noise will blend between the actual image itself");
+            NoiseBlending = Bind($"Night Vision{ProfileName} - Shader - Noise", "Noise Blending", NoiseBlendingMode.Subtractive,"How the noise will blend between the actual image itself");
             NoiseBlending.SettingChanged += (_, _) =>
             {
                 if (NVGHandler.nvgGameObject is null && NVGHandler.nvgMaterial is null) return;
@@ -156,7 +159,7 @@ namespace ShaderNightVision
 
             // Distortion
 
-            DistortionEnabled = Bind($"Night Vision{this.ProfileName} - Shader - Distortion", "Distortion Enabled", true,"Enables pincushion distortion for NVGs");
+            DistortionEnabled = Bind($"Night Vision{ProfileName} - Shader - Distortion", "Distortion Enabled", true,"Enables pincushion distortion for NVGs");
             DistortionEnabled.SettingChanged += (_, _) =>
             {
                 if (NVGHandler.nvgGameObject is null && NVGHandler.nvgMaterial is null) return;
@@ -165,7 +168,7 @@ namespace ShaderNightVision
 
             };
 
-            DistortionPower = Bind($"Night Vision{this.ProfileName} - Shader - Distortion", "Distortion Power", 1.3f,"The fall of the distortion's border.");
+            DistortionPower = Bind($"Night Vision{ProfileName} - Shader - Distortion", "Distortion Power", 1.3f,"The fall of the distortion's border.");
             DistortionPower.SettingChanged += (_, _) =>
             {
                 if (NVGHandler.nvgGameObject is null && NVGHandler.nvgMaterial is null) return;
@@ -174,7 +177,7 @@ namespace ShaderNightVision
 
             };
 
-            DistortionStrength = Bind($"Night Vision{this.ProfileName} - Shader - Distortion", "Distortion Strength", 0.1f,"The strength of the distortion effect.");
+            DistortionStrength = Bind($"Night Vision{ProfileName} - Shader - Distortion", "Distortion Strength", 0.1f,"The strength of the distortion effect.");
             DistortionStrength.SettingChanged += (_, _) =>
             {
                 if (NVGHandler.nvgGameObject is null && NVGHandler.nvgMaterial is null) return;
@@ -185,7 +188,7 @@ namespace ShaderNightVision
 
             // Pixelation
 
-            NvPixelate = Bind($"Night Vision{this.ProfileName} - Shader - Pixelation", "Pixelation Enabled", false,"Enables a pixelation effect for NVGs");
+            NvPixelate = Bind($"Night Vision{ProfileName} - Shader - Pixelation", "Pixelation Enabled", false,"Enables a pixelation effect for NVGs");
             NvPixelate.SettingChanged += (_, _) =>
             {
                 if (NVGHandler.nvgGameObject is null && NVGHandler.nvgMaterial is null) return;
@@ -194,7 +197,7 @@ namespace ShaderNightVision
 
             };
 
-            NvResolution = Bind($"Night Vision{this.ProfileName} - Shader - Pixelation", "Pixelation Resolution", 1080,"The resolution of the pixelation Effect");
+            NvResolution = Bind($"Night Vision{ProfileName} - Shader - Pixelation", "Pixelation Resolution", 1080,"The resolution of the pixelation Effect");
             NvResolution.SettingChanged += (_, _) =>
             {
                 if (NVGHandler.nvgGameObject is null && NVGHandler.nvgMaterial is null) return;

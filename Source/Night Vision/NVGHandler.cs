@@ -133,7 +133,6 @@ namespace ShaderNightVision
                     customNVGImage.material = AssetBundleUtil.GetAsset<Material>("UINVG");
                     customNVGImage.sprite = customNVGSprite;
                     nvgMaterial = customNVGImage.material;
-                    RectTransform customRect = nvgGameObject.GetComponent<RectTransform>();
 
                     break;
                 default:
